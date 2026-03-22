@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operating Systems — Complete Exam Guide</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Syne:wght@400;600;700;800&family=Inter:wght@400;500&display=swap');
+
+:root {
+  --bg: #0f0f11;
+  --surface: #16161a;
+  --surface2: #1e1e24;
+  --border: #2a2a35;
+  --border2: #3a3a48;
+  --text: #e8e8f0;
+  --muted: #8888a0;
+  --accent: #7c6af7;
+  --accent2: #a594fc;
+  --green: #4ade9a;
+  --amber: #f5a623;
+  --red: #f06070;
+  --blue: #5ab4f0;
+  --tag-bg: #1e1e30;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.header {
+  background: linear-gradient(135deg, #13131a 0%, #1a1428 50%, #13131a 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 36px 24px 28px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.header h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.5px;
+}
+.header h1 span { color: var(--accent2); }
+.header-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+  font-family: 'IBM Plex Mono', monospace;
+}
+.stats { display: flex; gap: 12px; flex-wrap: wrap; }
+.stat-pill {
+  background: var(--tag-bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 11px;
+  font-family: 'IBM Plex Mono', monospace;
+  color: var(--muted);
+}
+.stat-pill b { color: var(--accent2); }
+
+.unit-nav {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.unit-nav::-webkit-scrollbar { display: none; }
+.unit-btn {
+  padding: 12px 18px;
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+  letter-spacing: 0.3px;
+}
+.unit-btn:hover { color: var(--text); }
+.unit-btn.active { color: var(--accent2); border-bottom-color: var(--accent2); }
+
+.search-wrap { padding: 14px 24px; background: var(--bg); }
+.search-input {
+  width: 100%;
+  max-width: 500px;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  padding: 9px 14px 9px 36px;
+  color: var(--text);
+  font-size: 13px;
+  font-family: 'Inter', sans-serif;
+  outline: none;
+  transition: border-color 0.2s;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238888a0' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 12px center;
+}
+.search-input:focus { border-color: var(--accent); }
+.search-input::placeholder { color: var(--muted); }
+
+.mark-filter {
+  padding: 14px 24px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.mark-filter-label {
+  font-size: 11px;
+  color: var(--muted);
+  font-family: 'IBM Plex Mono', monospace;
+  margin-right: 4px;
+}
+.mf-btn {
+  padding: 4px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--border2);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+  cursor: pointer;
+  font-family: 'IBM Plex Mono', monospace;
+  transition: all 0.2s;
+}
+.mf-btn:hover, .mf-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+.main { max-width: 1000px; margin: 0 auto; padding: 20px 24px 80px; }
+.unit-section { display: none; }
+.unit-section.active { display: block; }
+
+.section-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin: 28px 0 12px;
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+
+.q-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 10px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.q-card:hover { border-color: var(--border2); }
+.q-card.open { border-color: var(--accent); }
+.q-card.hidden { display: none; }
+
+.q-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  cursor: pointer;
+  user-select: none;
+}
+.q-text {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.5;
+}
+.tags { display: flex; gap: 6px; align-items: center; flex-shrink: 0; flex-wrap: wrap; }
+
+.mark-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid;
+}
+.m2  { color: var(--green);  border-color: #4ade9a40; background: #4ade9a10; }
+.m5  { color: var(--accent2); border-color: #a594fc40; background: #a594fc10; }
+.m10 { color: var(--amber);  border-color: #f5a62340; background: #f5a62310; }
+
+.chev { font-size: 10px; color: var(--muted); transition: transform 0.2s; flex-shrink: 0; }
+.q-card.open .chev { transform: rotate(180deg); color: var(--accent2); }
+
+.q-body {
+  display: none;
+  padding: 16px 18px 18px;
+  border-top: 1px solid var(--border);
+  background: var(--surface2);
+}
+.q-card.open .q-body { display: block; }
+
+.ans { font-size: 13.5px; line-height: 1.75; color: #c8c8d8; }
+.ans b { font-weight: 500; color: var(--text); }
+
+.pt {
+  padding: 5px 0 5px 14px;
+  border-left: 2px solid var(--accent);
+  margin: 5px 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #b8b8cc;
+}
+.pt b { color: var(--text); }
+
+.note {
+  margin-top: 10px;
+  padding: 8px 12px;
+  background: #1e1c10;
+  border-left: 3px solid var(--amber);
+  font-size: 12.5px;
+  color: #c8a860;
+  border-radius: 0 4px 4px 0;
+  font-style: italic;
+}
+
+.tbl { overflow-x: auto; margin: 10px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+th {
+  background: #1e1e28;
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  text-transform: uppercase;
+  padding: 8px 10px;
+  text-align: left;
+  border: 1px solid var(--border);
+}
+td { padding: 7px 10px; border: 1px solid var(--border); color: #b8b8cc; vertical-align: top; line-height: 1.5; }
+tr:nth-child(even) td { background: #ffffff03; }
+
+.divider { height: 1px; background: var(--border); margin: 10px 0; }
+
+.scroll-top {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: 200;
+}
+.scroll-top.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div>
+      <h1>Operating Systems <span>Exam Guide</span></h1>
+      <div class="header-sub">BCA 6B 12 · Created by Combine Study Team BCA MESKVM · Modules 1–5</div>
+    </div>
+    <div class="stats">
+      <div class="stat-pill">Modules <b>1–5</b></div>
+      <div class="stat-pill"><b>5</b> years of papers</div>
+      <div class="stat-pill"><b>55+</b> answers</div>
+    </div>
+  </div>
+</div>
+
+<div class="unit-nav">
+  <button class="unit-btn active" onclick="switchUnit('all',this)">All Modules</button>
+  <button class="unit-btn" onclick="switchUnit('u1',this)">Module 1 — Intro to OS</button>
+  <button class="unit-btn" onclick="switchUnit('u2',this)">Module 2 — Process Management</button>
+  <button class="unit-btn" onclick="switchUnit('u3',this)">Module 3 — Synchronization &amp; Deadlocks</button>
+  <button class="unit-btn" onclick="switchUnit('u4',this)">Module 4 — Memory Management</button>
+  <button class="unit-btn" onclick="switchUnit('u5',this)">Module 5 — Storage Management</button>
+</div>
+
+<div class="search-wrap">
+  <input class="search-input" type="text" id="searchBox" placeholder="Search any topic, keyword or concept…" oninput="doSearch(this.value)">
+</div>
+
+<div class="mark-filter">
+  <span class="mark-filter-label">Filter by marks:</span>
+  <button class="mf-btn active" onclick="filterMark('all',this)">All</button>
+  <button class="mf-btn" onclick="filterMark('m2',this)">2 marks</button>
+  <button class="mf-btn" onclick="filterMark('m5',this)">5 marks</button>
+  <button class="mf-btn" onclick="filterMark('m10',this)">10 marks</button>
+</div>
+
+<div class="main">
+
+<!-- ══ MODULE 1 ══ -->
+<div class="unit-section active" id="u1">
+<div class="section-label">Module 1 — Introduction to OS · 2 Mark Questions</div>
+
+<div class="q-card" data-unit="u1" data-mark="m2"><div class="q-head" onclick="toggle(this)"><div class="q-text">Define Operating System.</div><div class="tags"><span class="mark-tag m2">2 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">An <b>Operating System</b> is system software that acts as an <b>intermediary between the user and computer hardware</b>. It manages all resources (CPU, memory, I/O devices) and provides common services for programs. The kernel is its always-running core component.</div></div></div>
+
+<div class="q-card" data-unit="u1" data-mark="m2"><div class="q-head" onclick="toggle(this)"><div class="q-text">What is a Kernel?</div><div class="tags"><span class="mark-tag m2">2 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">The <b>kernel</b> is the core of the OS that <b>remains in main memory at all times</b>. It has complete control over hardware and provides the most fundamental level of control, including CPU scheduling, memory management, and device I/O.</div></div></div>
+
+<div class="q-card" data-unit="u1" data-mark="m2"><div class="q-head" onclick="toggle(this)"><div class="q-text">Define Multiprogramming.</div><div class="tags"><span class="mark-tag m2">2 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">Multiprogramming keeps <b>multiple programs in memory simultaneously</b>. The OS switches the CPU to another job whenever the current one waits for I/O, ensuring the CPU is always busy and maximising utilisation.</div></div></div>
+
+<div class="q-card" data-unit="u1" data-mark="m2"><div class="q-head" onclick="toggle(this)"><div class="q-text">What is Spooling?</div><div class="tags"><span class="mark-tag m2">2 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans"><b>Simultaneous Peripheral Operation On-Line (SPOOLING)</b> places data in a fast disk buffer so slow devices (like printers) can process it without keeping the CPU idle. It decouples the fast CPU from slow I/O devices.</div></div></div>
+
+<div class="q-card" data-unit="u1" data-mark="m2"><div class="q-head" onclick="toggle(this)"><div class="q-text">Differentiate between Tightly Coupled and Loosely Coupled systems.</div><div class="tags"><span class="mark-tag m2">2 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans"><div class="tbl"><table><tr><th>Tightly Coupled (Parallel)</th><th>Loosely Coupled (Distributed)</th></tr><tr><td>Share memory, clock, and bus</td><td>Each processor has its own memory and clock</td></tr><tr><td>Low-latency, high-speed communication</td><td>Communicate via network (LAN/WAN)</td></tr><tr><td>Example: SMP systems</td><td>Example: Client-server, P2P systems</td></tr></table></div></div></div></div>
+
+<div class="q-card" data-unit="u1" data-mark="m2"><div class="q-head" onclick="toggle(this)"><div class="q-text">What is a System Call?</div><div class="tags"><span class="mark-tag m2">2 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">A system call is a mechanism used by a user program to <b>request a service from the OS kernel</b>. It switches the process from user mode to kernel mode. Examples: <b>fork(), open(), read(), exit()</b>.</div></div></div>
+
+<div class="q-card" data-unit="u1" data-mark="m2"><div class="q-head" onclick="toggle(this)"><div class="q-text">Explain Serial Processing with example.</div><div class="tags"><span class="mark-tag m2">2 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">Serial processing (1940s–50s) had <b>no OS</b>. Users interacted directly with hardware via a console. Jobs ran one at a time with large setup times between them. Problems: low CPU utilisation, human error, no resource management.</div></div></div>
+
+<div class="q-card" data-unit="u1" data-mark="m2"><div class="q-head" onclick="toggle(this)"><div class="q-text">What is a Real-Time System?</div><div class="tags"><span class="mark-tag m2">2 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">A real-time system processes data within <b>strict time deadlines</b>.<div class="pt"><b>Hard real-time:</b> Missing a deadline causes total failure (aircraft control, medical devices).</div><div class="pt"><b>Soft real-time:</b> Missing deadline is undesirable but tolerable (multimedia streaming).</div></div></div></div>
+
+<div class="q-card" data-unit="u1" data-mark="m2"><div class="q-head" onclick="toggle(this)"><div class="q-text">What is the function of a Command Interpreter?</div><div class="tags"><span class="mark-tag m2">2 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">A command interpreter (shell) reads and executes commands entered by the user. It is the <b>interface between the user and the OS</b>. Examples: Bash (Linux), CMD/PowerShell (Windows).</div></div></div>
+
+<div class="q-card" data-unit="u1" data-mark="m2"><div class="q-head" onclick="toggle(this)"><div class="q-text">What is the core of the Linux Operating System?</div><div class="tags"><span class="mark-tag m2">2 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">The <b>Linux Kernel</b> is the core of the Linux OS. It is a monolithic kernel that manages CPU scheduling, memory, devices, and system calls. Created by Linus Torvalds and is open-source (GPL licence).</div></div></div>
+
+<div class="section-label">Module 1 — 5 Mark Questions</div>
+
+<div class="q-card" data-unit="u1" data-mark="m5"><div class="q-head" onclick="toggle(this)"><div class="q-text">Explain the main functions of an Operating System.</div><div class="tags"><span class="mark-tag m5">5 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans"><div class="pt"><b>Process Management:</b> Creating, deleting, suspending, resuming processes; synchronisation, communication, and deadlock handling.</div><div class="pt"><b>Memory Management:</b> Tracking memory usage, deciding which processes to load, allocating and deallocating space.</div><div class="pt"><b>File Management:</b> Creating/deleting files and directories, mapping files to secondary storage, backup.</div><div class="pt"><b>I/O Management:</b> Buffering, caching, spooling, managing device drivers. Hides hardware complexity.</div><div class="pt"><b>Secondary Storage Management:</b> Free-space management, storage allocation, disk scheduling.</div><div class="pt"><b>Protection &amp; Security:</b> Controlling resource access, authentication, preventing unauthorised use.</div></div></div></div>
+
+<div class="q-card" data-unit="u1" data-mark="m5"><div class="q-head" onclick="toggle(this)"><div class="q-text">Describe the evolution of OS from Serial Processing to Batch Systems.</div><div class="tags"><span class="mark-tag m5">5 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans"><b>Serial Processing (1940s–50s):</b> No OS; users directly operated hardware via a console. One job at a time. Problems: low CPU utilisation, human error, no resource management.<br><br><b>Simple Batch Systems (1950s):</b> Operator batched similar jobs. A <b>resident monitor</b> automatically loaded and executed each job using Job Control Language (JCL). Removed direct user involvement.<br><br><b>Multiprogrammed Batch (Spooling):</b> Multiple jobs kept in memory. CPU switches to another job when one waits for I/O. Spooling used fast disks to buffer slow I/O. CPU utilisation greatly improved.<div class="note">Each stage reduced idle time and increased automation.</div></div></div></div>
+
+<div class="q-card" data-unit="u1" data-mark="m5"><div class="q-head" onclick="toggle(this)"><div class="q-text">Compare Time-Sharing Systems and Real-Time Systems.</div><div class="tags"><span class="mark-tag m5">5 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans"><div class="tbl"><table><tr><th>Time-Sharing</th><th>Real-Time</th></tr><tr><td>CPU switches between users using time slices</td><td>Critical tasks must complete within strict deadlines</td></tr><tr><td>Focus on quick response time and interaction</td><td>Focus on determinism and meeting deadlines</td></tr><tr><td>General-purpose; multiple users share resources</td><td>Dedicated application control (industrial, medical)</td></tr><tr><td>Virtual memory required</td><td>Limited/no virtual memory; ROM-based storage</td></tr><tr><td>Missing deadline = poor experience</td><td>Hard RT: missing deadline = system failure</td></tr></table></div></div></div></div>
+
+<div class="q-card" data-unit="u1" data-mark="m5"><div class="q-head" onclick="toggle(this)"><div class="q-text">Explain the Layered Approach of OS Structure.</div><div class="tags"><span class="mark-tag m5">5 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">The OS is broken into <b>layers from Layer 0 (hardware) to Layer N (user interface)</b>. Each layer uses services only from the layer below and provides services to the layer above.<div class="pt"><b>Advantages:</b> Modular design; easy to debug one layer at a time; abstraction of hardware details.</div><div class="pt"><b>Disadvantages:</b> Performance overhead (calls pass through many layers); difficult to define clear layer boundaries.</div><div class="pt"><b>Example:</b> THE OS by Dijkstra — 6 layers from hardware up to operators.</div></div></div></div>
+
+<div class="q-card" data-unit="u1" data-mark="m5"><div class="q-head" onclick="toggle(this)"><div class="q-text">Write a short note on System Programs.</div><div class="tags"><span class="mark-tag m5">5 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">System programs provide a convenient environment for program development and execution. They sit between system calls and application programs.<div class="pt"><b>File Management:</b> cp, rm, ls, mkdir.</div><div class="pt"><b>Status Information:</b> date, df, top.</div><div class="pt"><b>File Modification:</b> vi, nano – text editors.</div><div class="pt"><b>Programming Language Support:</b> gcc, javac – compilers and interpreters.</div><div class="pt"><b>Communications:</b> ssh, ftp, browser.</div><div class="pt"><b>Daemons:</b> Background services that launch at boot time.</div></div></div></div>
+
+<div class="section-label">Module 1 — 10 Mark Questions</div>
+
+<div class="q-card" data-unit="u1" data-mark="m10"><div class="q-head" onclick="toggle(this)"><div class="q-text">Explain in detail the Types of Operating Systems.</div><div class="tags"><span class="mark-tag m10">10 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans"><div class="pt"><b>Batch Systems:</b> Jobs grouped and processed without user interaction. Resident monitor loads and runs each job automatically. Multiprogrammed batch keeps multiple jobs in memory.</div><div class="pt"><b>Time-Sharing Systems:</b> CPU multiplexed among many users using time slices. Provides interactive computing with fast response time.</div><div class="pt"><b>Parallel (Multiprocessor) Systems:</b> Multiple CPUs share memory and bus. SMP – all CPUs run same OS. Asymmetric – master/slave roles. Benefits: increased throughput, fault tolerance.</div><div class="pt"><b>Distributed Systems:</b> Physically separate computers connected via network. Client-server or P2P models. Benefits: resource sharing, speedup, reliability.</div><div class="pt"><b>Real-Time Systems:</b> Hard (strict deadlines, no virtual memory) vs Soft (flexible deadlines). Used in industrial control, medical imaging, weapon systems.</div><div class="pt"><b>Handheld / Mobile Systems:</b> Limited memory and power. Touch interfaces, wireless connectivity. Examples: Android, iOS.</div></div></div></div>
+
+<div class="q-card" data-unit="u1" data-mark="m10"><div class="q-head" onclick="toggle(this)"><div class="q-text">Explain OS Structures: Monolithic, Layered, Microkernel, and Virtual Machine.</div><div class="tags"><span class="mark-tag m10">10 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans"><div class="pt"><b>Monolithic:</b> OS is one large program; all services in kernel mode. Fast, but difficult to maintain; a bug can crash the entire OS. Examples: MS-DOS, early UNIX.</div><div class="pt"><b>Layered:</b> OS divided into levels; each layer uses services from the layer below. Pros: Modularity, easier debugging. Cons: Performance overhead.</div><div class="pt"><b>Microkernel:</b> Kernel minimised — only IPC, basic memory, and scheduling in kernel. All other services run in user space. Example: Mach, QNX. Pros: Reliability, portability. Cons: Message-passing overhead.</div><div class="pt"><b>Modular:</b> Core kernel + loadable modules added at boot or run time. Combines layered + OOP approach. Examples: Linux, Solaris.</div><div class="pt"><b>Virtual Machines:</b> Hypervisor manages multiple guest OSes on one physical machine. Benefits: Isolation, R&amp;D, compatibility, server consolidation. Example: VMware, VirtualBox.</div></div></div></div>
+</div><!-- /u1 -->
+
+<!-- ══ MODULE 2 ══ -->
+<div class="unit-section" id="u2">
+<div class="section-label">Module 2 — Process Management · 2 Mark Questions</div>
+
+<div class="q-card" data-unit="u2" data-mark="m2"><div class="q-head" onclick="toggle(this)"><div class="q-text">Define Process.</div><div class="tags"><span class="mark-tag m2">2 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">A process is a <b>program in execution</b>. A program is a passive entity stored on disk; a process is an active entity. It includes: text section (code), program counter, stack (temp data), data section (globals), and heap (dynamic memory).</div></div></div>
+
+<div class="q-card" data-unit="u2" data-mark="m2"><div class="q-head" onclick="toggle(this)"><div class="q-text">What is a PCB (Process Control Block)?</div><div class="tags"><span class="mark-tag m2">2 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">A PCB is a data structure the OS maintains for every process. It stores: <b>process state, program counter, CPU registers, scheduling info, memory management info, accounting info, and I/O status</b>. It is the complete representation of a process.</div></div></div>
+
+<div class="q-card" data-unit="u2" data-mark="m2"><div class="q-head" onclick="toggle(this)"><div class="q-text">What is a Context Switch?</div><div class="tags"><span class="mark-tag m2">2 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">Context switching is <b>saving the state of the current process</b> into its PCB and loading the saved state of the next process. It is <b>pure overhead</b> — no useful work is done during the switch. Typical speed: a few milliseconds.</div></div></div>
+
+<div class="q-card" data-unit="u2" data-mark="m2"><div class="q-head" onclick="toggle(this)"><div class="q-text">Differentiate between Long-term and Short-term schedulers.</div><div class="tags"><span class="mark-tag m2">2 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans"><div class="tbl"><table><tr><th>Long-term (Job Scheduler)</th><th>Short-term (CPU Scheduler)</th></tr><tr><td>Selects processes from disk, loads into memory</td><td>Selects from ready queue, allocates CPU</td></tr><tr><td>Controls degree of multiprogramming</td><td>Controls which process runs next</td></tr><tr><td>Runs infrequently (minutes)</td><td>Runs every few milliseconds</td></tr></table></div></div></div></div>
+
+<div class="q-card" data-unit="u2" data-mark="m2"><div class="q-head" onclick="toggle(this)"><div class="q-text">What is the Convoy Effect?</div><div class="tags"><span class="mark-tag m2">2 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">In FCFS scheduling, a <b>long CPU-bound process blocks all shorter processes</b> behind it, causing them to wait a long time. This reduces CPU and I/O device utilisation. It is the main disadvantage of FCFS scheduling.</div></div></div>
+
+<div class="q-card" data-unit="u2" data-mark="m2"><div class="q-head" onclick="toggle(this)"><div class="q-text">What is a Thread?</div><div class="tags"><span class="mark-tag m2">2 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">A thread is a <b>lightweight unit of CPU utilisation</b> within a process. It has its own thread ID, program counter, registers, and stack, but shares code, data, and OS resources with other threads in the same process.</div></div></div>
+
+<div class="q-card" data-unit="u2" data-mark="m2"><div class="q-head" onclick="toggle(this)"><div class="q-text">What is Starvation?</div><div class="tags"><span class="mark-tag m2">2 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">Starvation occurs in priority scheduling when <b>low-priority processes never get CPU time</b> because high-priority processes keep arriving. Solution: <b>Aging</b> — gradually increase the priority of processes that have been waiting for a long time.</div></div></div>
+
+<div class="q-card" data-unit="u2" data-mark="m2"><div class="q-head" onclick="toggle(this)"><div class="q-text">What is meant by SJF Scheduling?</div><div class="tags"><span class="mark-tag m2">2 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">Shortest Job First (SJF) assigns CPU to the process with the <b>shortest next CPU burst</b>. It is <b>optimal</b> — gives minimum average waiting time. Can be preemptive (SRTF) or non-preemptive. Problem: burst time must be predicted; can cause starvation.</div></div></div>
+
+<div class="q-card" data-unit="u2" data-mark="m2"><div class="q-head" onclick="toggle(this)"><div class="q-text">What is a Zombie Process?</div><div class="tags"><span class="mark-tag m2">2 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">A zombie process has <b>completed execution but still has an entry in the process table</b> because its parent has not yet called <b>wait()</b> to read its exit status. It holds no resources but occupies a process table slot.</div></div></div>
+
+<div class="q-card" data-unit="u2" data-mark="m2"><div class="q-head" onclick="toggle(this)"><div class="q-text">What is meant by RR Scheduling?</div><div class="tags"><span class="mark-tag m2">2 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">Round Robin (RR) assigns each process a fixed <b>time quantum</b> (10–100ms) in circular order. Preemptive. Designed for time-sharing systems. If quantum → ∞, it becomes FCFS. If quantum → 0, context switch overhead dominates.</div></div></div>
+
+<div class="section-label">Module 2 — 5 Mark Questions</div>
+
+<div class="q-card" data-unit="u2" data-mark="m5"><div class="q-head" onclick="toggle(this)"><div class="q-text">Draw and explain the Process State Transition Diagram.</div><div class="tags"><span class="mark-tag m5">5 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">A process passes through <b>5 states</b>:<div class="pt"><b>New:</b> Process is being created.</div><div class="pt"><b>Ready:</b> In memory, waiting for CPU allocation.</div><div class="pt"><b>Running:</b> CPU is executing its instructions.</div><div class="pt"><b>Waiting:</b> Blocked waiting for I/O or an event.</div><div class="pt"><b>Terminated:</b> Execution finished; resources released.</div><br><b>Transitions:</b> New→Ready (admitted), Ready→Running (dispatcher), Running→Ready (interrupt/time-slice), Running→Waiting (I/O request), Waiting→Ready (I/O complete), Running→Terminated (exit).<div class="note">Important: Waiting cannot go directly to Running — it must pass through Ready first.</div></div></div></div>
+
+<div class="q-card" data-unit="u2" data-mark="m5"><div class="q-head" onclick="toggle(this)"><div class="q-text">Explain Inter-Process Communication (IPC) models.</div><div class="tags"><span class="mark-tag m5">5 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans"><b>Shared Memory Model:</b> A shared memory region is established. Processes read/write to it directly — no kernel intervention after setup. Very fast. Requires synchronisation.<br><br><b>Message Passing Model:</b> Processes communicate via send() and receive() system calls. No shared data needed — useful for distributed systems.<div class="pt"><b>Direct:</b> Process explicitly names the sender/receiver.</div><div class="pt"><b>Indirect:</b> Messages sent via mailboxes (ports).</div><div class="pt"><b>Blocking (Synchronous):</b> Sender waits until message is received.</div><div class="pt"><b>Non-Blocking (Asynchronous):</b> Sender resumes immediately after sending.</div><div class="note">Shared memory is faster; message passing is safer and better for distributed systems.</div></div></div></div>
+
+<div class="q-card" data-unit="u2" data-mark="m5"><div class="q-head" onclick="toggle(this)"><div class="q-text">Explain the Scheduling Criteria used to evaluate CPU scheduling algorithms.</div><div class="tags"><span class="mark-tag m5">5 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans"><div class="pt"><b>CPU Utilisation:</b> Keep CPU as busy as possible (target 40–90%). Maximise it.</div><div class="pt"><b>Throughput:</b> Number of processes completed per unit time. Maximise it.</div><div class="pt"><b>Turnaround Time (TAT):</b> TAT = Completion Time − Arrival Time. Minimise it.</div><div class="pt"><b>Waiting Time (WT):</b> Time in the ready queue. WT = TAT − Burst Time. Minimise it.</div><div class="pt"><b>Response Time:</b> Time from submission until first response. Minimise it — especially important for interactive systems.</div></div></div></div>
+
+<div class="q-card" data-unit="u2" data-mark="m5"><div class="q-head" onclick="toggle(this)"><div class="q-text">Describe Round Robin Scheduling with an example.</div><div class="tags"><span class="mark-tag m5">5 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">RR assigns each process a fixed time quantum in circular order. If not done within quantum, the process is preempted and re-queued.<br><br><b>Example:</b> P1=24ms, P2=3ms, P3=3ms, Quantum=4ms (all at t=0)<div class="pt">Gantt: P1(0-4)→P2(4-7)→P3(7-10)→P1(10-14)→P1(14-18)→P1(18-22)→P1(22-26)→P1(26-30)</div><div class="pt">WT: P1=6ms, P2=4ms, P3=7ms. Average WT = <b>5.67 ms</b></div><div class="note">If quantum is too large → becomes FCFS. Too small → too many context switches.</div></div></div></div>
+
+<div class="q-card" data-unit="u2" data-mark="m5"><div class="q-head" onclick="toggle(this)"><div class="q-text">Explain the operations on processes (Creation and Termination).</div><div class="tags"><span class="mark-tag m5">5 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans"><b>Process Creation:</b> A parent creates a child using <b>fork()</b>. Child is a duplicate of parent; <b>exec()</b> replaces child's memory with a new program. Parent may run concurrently or wait for child via wait().<br><br><b>Process Termination:</b> Process terminates by calling <b>exit()</b>. All resources deallocated.<div class="pt"><b>Zombie:</b> Child finished but parent hasn't called wait() — entry remains in process table.</div><div class="pt"><b>Orphan:</b> Parent terminated without calling wait() — child has no parent.</div><div class="pt"><b>Cascading Termination:</b> OS may terminate all children if parent exits.</div></div></div></div>
+
+<div class="section-label">Module 2 — 10 Mark Questions</div>
+
+<div class="q-card" data-unit="u2" data-mark="m10"><div class="q-head" onclick="toggle(this)"><div class="q-text">Explain all the CPU Scheduling Algorithms with examples.</div><div class="tags"><span class="mark-tag m10">10 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans"><div class="pt"><b>FCFS:</b> Non-preemptive. FIFO queue. Simple. Convoy Effect. Example (P1=24, P2=3, P3=3, t=0): Avg WT = 17ms.</div><div class="pt"><b>SJF:</b> Shortest burst time next. Optimal for minimum Avg WT. Preemptive = SRTF. Problem: must predict burst time. Can starve long processes.</div><div class="pt"><b>Priority:</b> Smallest integer = highest priority. Preemptive or non-preemptive. Problem: starvation. Solution: Aging.</div><div class="pt"><b>Round Robin:</b> Each process gets a time quantum (10–100ms). Preemptive. Circular queue. Best for time-sharing. Quantum too small → context switch overhead. Too large → FCFS.</div><div class="pt"><b>Multilevel Queue:</b> Ready queue partitioned (foreground/background). Each queue has own algorithm. Fixed-priority inter-queue scheduling.</div><div class="tbl"><table><tr><th>Algorithm</th><th>Type</th><th>Best For</th><th>Problem</th></tr><tr><td>FCFS</td><td>Non-preemptive</td><td>Simple systems</td><td>Convoy Effect</td></tr><tr><td>SJF</td><td>Both</td><td>Min avg WT</td><td>Starvation, prediction</td></tr><tr><td>Priority</td><td>Both</td><td>Critical tasks</td><td>Starvation</td></tr><tr><td>Round Robin</td><td>Preemptive</td><td>Time-sharing</td><td>Context switch overhead</td></tr></table></div><div class="note">SJF gives minimum average waiting time. RR is best for time-sharing/interactive systems.</div></div></div></div>
+</div><!-- /u2 -->
+
+<!-- ══ MODULE 3 ══ -->
+<div class="unit-section" id="u3">
+<div class="section-label">Module 3 — Synchronization &amp; Deadlocks · 2 Mark Questions</div>
+
+<div class="q-card" data-unit="u3" data-mark="m2"><div class="q-head" onclick="toggle(this)"><div class="q-text">Define Race Condition.</div><div class="tags"><span class="mark-tag m2">2 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">A race condition occurs when <b>multiple processes access and manipulate shared data concurrently</b> and the final outcome depends on the order of execution, leading to data inconsistency. Example: Two processes simultaneously incrementing a shared counter may produce an incorrect result.</div></div></div>
+
+<div class="q-card" data-unit="u3" data-mark="m2"><div class="q-head" onclick="toggle(this)"><div class="q-text">What is a Critical Section?</div><div class="tags"><span class="mark-tag m2">2 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">A critical section is a <b>segment of code where shared resources</b> (variables, files, data structures) are accessed. Only one process should execute in its critical section at a time to maintain data consistency.</div></div></div>
+
+<div class="q-card" data-unit="u3" data-mark="m2"><div class="q-head" onclick="toggle(this)"><div class="q-text">What is Mutual Exclusion?</div><div class="tags"><span class="mark-tag m2">2 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">Mutual exclusion requires that <b>if one process is in its critical section, no other process can be in its own critical section at the same time</b>. It is the first and most fundamental requirement for solving the critical section problem.</div></div></div>
+
+<div class="q-card" data-unit="u3" data-mark="m2"><div class="q-head" onclick="toggle(this)"><div class="q-text">Define Semaphore.</div><div class="tags"><span class="mark-tag m2">2 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">A semaphore is an <b>integer variable used for synchronisation</b>, accessible only through two atomic operations:<div class="pt"><b>wait(S):</b> Decrements S; blocks if S ≤ 0.</div><div class="pt"><b>signal(S):</b> Increments S; wakes a waiting process.</div></div></div></div>
+
+<div class="q-card" data-unit="u3" data-mark="m2"><div class="q-head" onclick="toggle(this)"><div class="q-text">What is Deadlock?</div><div class="tags"><span class="mark-tag m2">2 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">Deadlock is a situation where <b>a set of processes are permanently blocked</b>, each holding at least one resource and waiting for a resource held by another process in the set. None of them can ever proceed.</div></div></div>
+
+<div class="q-card" data-unit="u3" data-mark="m2"><div class="q-head" onclick="toggle(this)"><div class="q-text">State the four necessary conditions for Deadlock.</div><div class="tags"><span class="mark-tag m2">2 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans"><div class="pt"><b>Mutual Exclusion:</b> At least one resource held in non-sharable mode.</div><div class="pt"><b>Hold and Wait:</b> A process holds resources while waiting for more.</div><div class="pt"><b>No Preemption:</b> Resources cannot be forcibly taken; only voluntarily released.</div><div class="pt"><b>Circular Wait:</b> Circular chain of processes, each waiting for a resource held by the next.</div><div class="note">ALL four must hold simultaneously. Breaking any one prevents deadlock.</div></div></div></div>
+
+<div class="q-card" data-unit="u3" data-mark="m2"><div class="q-head" onclick="toggle(this)"><div class="q-text">What is a Safe State?</div><div class="tags"><span class="mark-tag m2">2 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">A system is in a safe state if there exists a <b>safe sequence</b> of all processes such that for each process Pi, the resources it still needs can be satisfied by currently available resources plus resources held by all Pj (j &lt; i) that have already completed.</div></div></div>
+
+<div class="q-card" data-unit="u3" data-mark="m2"><div class="q-head" onclick="toggle(this)"><div class="q-text">What is the Banker's Algorithm used for?</div><div class="tags"><span class="mark-tag m2">2 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">The Banker's Algorithm is used for <b>deadlock avoidance</b>. It requires each process to declare its maximum resource needs in advance. Before granting any request, it checks if the system would remain in a safe state. If not, the request is deferred.</div></div></div>
+
+<div class="q-card" data-unit="u3" data-mark="m2"><div class="q-head" onclick="toggle(this)"><div class="q-text">What is a Binary Semaphore?</div><div class="tags"><span class="mark-tag m2">2 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">A binary semaphore (also called a <b>mutex lock</b>) has a value that can only be 0 or 1. wait() acquires the lock (sets to 0) and signal() releases it (sets to 1). Only one process can hold it at a time — used for mutual exclusion.</div></div></div>
+
+<div class="section-label">Module 3 — 5 Mark Questions</div>
+
+<div class="q-card" data-unit="u3" data-mark="m5"><div class="q-head" onclick="toggle(this)"><div class="q-text">Explain the Critical Section Problem and its solution requirements.</div><div class="tags"><span class="mark-tag m5">5 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">The critical section problem ensures only one process accesses shared data at a time. A valid solution must satisfy:<div class="pt"><b>1. Mutual Exclusion:</b> Only one process can be in its critical section at any time.</div><div class="pt"><b>2. Progress:</b> If no process is in its critical section and some wish to enter, selection cannot be postponed indefinitely.</div><div class="pt"><b>3. Bounded Waiting:</b> There is a limit on how many times other processes can enter after a process has requested entry. No process should wait forever.</div><br>Structure: <b>entry section</b> → critical section → <b>exit section</b> → remainder section.</div></div></div>
+
+<div class="q-card" data-unit="u3" data-mark="m5"><div class="q-head" onclick="toggle(this)"><div class="q-text">Describe the Classical Problems of Synchronization.</div><div class="tags"><span class="mark-tag m5">5 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans"><b>1. Bounded Buffer (Producer-Consumer):</b> Producer fills buffer of size n; consumer empties it. Semaphores: mutex (mutual exclusion), empty (init n), full (init 0). Prevents over-producing and under-consuming.<br><br><b>2. Readers-Writers Problem:</b> Database shared by readers (read-only) and writers (read+write). Multiple readers can read simultaneously; only one writer at a time; no readers during writing. Either readers or writers may starve depending on the variation.<br><br><b>3. Dining Philosophers:</b> 5 philosophers at a round table with 5 chopsticks. Each needs two to eat. Deadlock if all pick up left chopstick simultaneously. Solutions: allow only 4 at table; pick both atomically; asymmetric ordering.</div></div></div>
+
+<div class="q-card" data-unit="u3" data-mark="m5"><div class="q-head" onclick="toggle(this)"><div class="q-text">What do you mean by a Semaphore? Explain Binary and Counting Semaphores.</div><div class="tags"><span class="mark-tag m5">5 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">A semaphore S is an integer variable accessed only through two atomic operations:<div class="pt"><b>wait(S):</b> While S ≤ 0, busy wait; then S--. Acquires the lock.</div><div class="pt"><b>signal(S):</b> S++. Releases the lock; wakes a waiting process.</div><br><b>Binary Semaphore (Mutex Lock):</b> Value is 0 or 1 only. Used for mutual exclusion. Only one process can hold it at a time.<br><br><b>Counting Semaphore:</b> Value ranges over non-negative integers. Initialised to n (number of resource instances). Each wait() decrements; each signal() increments. Used to control access to a resource pool.<br><br><b>Implementation without Busy Waiting:</b> Each semaphore has a waiting queue. When wait() finds S ≤ 0, process is blocked. signal() wakes one process from the queue.</div></div></div>
+
+<div class="q-card" data-unit="u3" data-mark="m5"><div class="q-head" onclick="toggle(this)"><div class="q-text">Explain Deadlock Prevention methods.</div><div class="tags"><span class="mark-tag m5">5 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">Deadlock prevention attacks each of the four necessary conditions:<div class="pt"><b>Deny Mutual Exclusion:</b> Only possible for sharable resources (e.g., read-only files). Cannot be denied for non-sharable ones.</div><div class="pt"><b>Deny Hold and Wait:</b> Protocol 1: Request ALL resources before execution. Protocol 2: Release all held resources before requesting new ones. Cons: Low utilisation, starvation.</div><div class="pt"><b>Allow Preemption:</b> If process requests an unavailable resource, it releases all currently held resources and restarts when all are available.</div><div class="pt"><b>Deny Circular Wait:</b> Impose a total ordering on all resource types. Processes must request resources only in increasing order. Makes circular chain impossible.</div></div></div></div>
+
+<div class="section-label">Module 3 — 10 Mark Questions</div>
+
+<div class="q-card" data-unit="u3" data-mark="m10"><div class="q-head" onclick="toggle(this)"><div class="q-text">Explain the Banker's Algorithm for Deadlock Avoidance with an example.</div><div class="tags"><span class="mark-tag m10">10 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans"><b>Data Structures:</b> Available[j] = free instances of Rj. Max[i,j] = max demand of Pi. Allocation[i,j] = currently allocated. Need[i,j] = Max[i,j] − Allocation[i,j].<br><br><b>Safety Algorithm:</b> Set Work = Available, Finish[i] = false. Find Pi where Finish[i]=false AND Need_i ≤ Work. Execute Pi: Work = Work + Allocation_i, Finish[i] = true. Repeat. If all Finish[i] = true → system is safe.<br><br><b>Resource-Request Algorithm:</b> When Pi requests Request_i: (1) If Request_i > Need_i → error. (2) If Request_i > Available → wait. (3) Pretend to allocate; run Safety Algorithm. If safe → allocate. If unsafe → rollback and wait.<br><br><b>Example:</b> 5 processes (P0–P4), 3 resources A(10), B(5), C(7), Available=(3,3,2).<div class="pt">Need: P0=(7,4,3), P1=(1,2,2), P2=(6,0,0), P3=(0,1,1), P4=(4,3,1)</div><div class="pt">Safety sequence: P1→P3→P0→P2→P4. Safe sequence: <b>&lt;P1, P3, P0, P2, P4&gt;</b></div><div class="note">Banker's Algorithm is for Deadlock Avoidance, not Prevention or Detection.</div></div></div></div>
+
+<div class="q-card" data-unit="u3" data-mark="m10"><div class="q-head" onclick="toggle(this)"><div class="q-text">Explain the Dining Philosophers Problem in detail.</div><div class="tags"><span class="mark-tag m10">10 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans"><b>Problem Setup:</b> 5 philosophers at a circular table. Between each pair is one chopstick (5 total). A philosopher alternates between thinking and eating. To eat, she must pick up both her left and right chopsticks.<br><br><b>Deadlock Risk:</b> If all 5 pick up their left chopstick simultaneously, all wait forever for the right chopstick — circular wait deadlock.<br><br><b>Solutions:</b><div class="pt"><b>Solution 1:</b> Allow at most 4 philosophers at the table at a time (semaphore initialised to 4).</div><div class="pt"><b>Solution 2:</b> Pick up chopsticks only if BOTH are available simultaneously (atomic pickup). Avoids hold-and-wait.</div><div class="pt"><b>Solution 3 (Asymmetric):</b> Odd-numbered philosophers pick left first; even-numbered pick right first. Breaks circular wait.</div><br><b>Semaphore Implementation:</b> chopstick[5] initialised to 1. Philosopher i: wait(chopstick[i]); wait(chopstick[(i+1)%5]); eat(); signal(chopstick[i]); signal(chopstick[(i+1)%5]).<div class="note">The basic semaphore implementation alone can still deadlock — combine with one of the three solutions above.</div></div></div></div>
+</div><!-- /u3 -->
+
+<!-- ══ MODULE 4 ══ -->
+<div class="unit-section" id="u4">
+<div class="section-label">Module 4 — Memory Management · 2 Mark Questions</div>
+
+<div class="q-card" data-unit="u4" data-mark="m2"><div class="q-head" onclick="toggle(this)"><div class="q-text">Define Logical Address (Virtual Address).</div><div class="tags"><span class="mark-tag m2">2 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">A logical address is the <b>address generated by the CPU</b> during program execution. It is not a real physical location. The MMU (Memory Management Unit) translates it to a physical address at runtime.</div></div></div>
+
+<div class="q-card" data-unit="u4" data-mark="m2"><div class="q-head" onclick="toggle(this)"><div class="q-text">What is a Page Fault?</div><div class="tags"><span class="mark-tag m2">2 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">A page fault is an interrupt that occurs when a program <b>accesses a page that is in its logical address space but not currently in physical memory</b>. The OS fetches the page from the backing store (disk) and loads it into a free frame.</div></div></div>
+
+<div class="q-card" data-unit="u4" data-mark="m2"><div class="q-head" onclick="toggle(this)"><div class="q-text">Define Thrashing.</div><div class="tags"><span class="mark-tag m2">2 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">Thrashing is when a process <b>spends more time paging than executing</b>. Caused by insufficient frames. Leads to near-zero CPU utilisation as the OS constantly swaps pages in and out of memory.</div></div></div>
+
+<div class="q-card" data-unit="u4" data-mark="m2"><div class="q-head" onclick="toggle(this)"><div class="q-text">What is TLB?</div><div class="tags"><span class="mark-tag m2">2 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans"><b>Translation Look-aside Buffer (TLB)</b> is a small, fast hardware cache for page table entries. On a <b>TLB hit</b>, the frame number is immediately available. On a <b>miss</b>, the page table in memory is accessed and the TLB is updated.</div></div></div>
+
+<div class="q-card" data-unit="u4" data-mark="m2"><div class="q-head" onclick="toggle(this)"><div class="q-text">What is Internal Fragmentation?</div><div class="tags"><span class="mark-tag m2">2 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">Internal fragmentation occurs when memory is allocated in <b>fixed-sized blocks</b> and the process is smaller than the allocated block. The unused space inside the block is wasted. Common in paging — the last page of a process may not be full.</div></div></div>
+
+<div class="q-card" data-unit="u4" data-mark="m2"><div class="q-head" onclick="toggle(this)"><div class="q-text">State Belady's Anomaly.</div><div class="tags"><span class="mark-tag m2">2 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">Belady's Anomaly is when <b>increasing the number of page frames causes more page faults</b> for certain reference strings. It occurs in the <b>FIFO</b> page replacement algorithm — counter-intuitive (more memory = worse performance).</div></div></div>
+
+<div class="q-card" data-unit="u4" data-mark="m2"><div class="q-head" onclick="toggle(this)"><div class="q-text">What is Demand Paging?</div><div class="tags"><span class="mark-tag m2">2 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">Demand paging loads a page into memory <b>only when it is needed (demanded)</b> by the executing process. A lazy pager never brings a page in unless required. Uses a valid-invalid bit scheme to track which pages are in memory.</div></div></div>
+
+<div class="q-card" data-unit="u4" data-mark="m2"><div class="q-head" onclick="toggle(this)"><div class="q-text">Differentiate between Page and Frame.</div><div class="tags"><span class="mark-tag m2">2 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans"><div class="tbl"><table><tr><th>Page</th><th>Frame</th></tr><tr><td>Fixed-size block of <b>logical (virtual) memory</b></td><td>Fixed-size block of <b>physical memory</b></td></tr><tr><td>Part of process's logical address space</td><td>Part of RAM hardware</td></tr><tr><td>Same size as a frame</td><td>Same size as a page</td></tr></table></div>The page table maps page numbers to frame numbers.</div></div></div>
+
+<div class="q-card" data-unit="u4" data-mark="m2"><div class="q-head" onclick="toggle(this)"><div class="q-text">What is meant by Virtual Memory?</div><div class="tags"><span class="mark-tag m2">2 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">Virtual memory is a technique that allows execution of processes <b>not completely loaded in physical memory</b>. It creates the illusion of a very large main memory. Logical address space can far exceed physical memory; more programs run concurrently.</div></div></div>
+
+<div class="q-card" data-unit="u4" data-mark="m2"><div class="q-head" onclick="toggle(this)"><div class="q-text">What is meant by Overlays?</div><div class="tags"><span class="mark-tag m2">2 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">Overlays is a technique to run a program larger than physical memory by keeping only the <b>currently needed instructions and data in memory</b>. The rest is stored on disk and loaded when required. Implemented by the programmer, not the OS.</div></div></div>
+
+<div class="section-label">Module 4 — 5 Mark Questions</div>
+
+<div class="q-card" data-unit="u4" data-mark="m5"><div class="q-head" onclick="toggle(this)"><div class="q-text">What do you mean by Paging? Explain concept and advantages.</div><div class="tags"><span class="mark-tag m5">5 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">Paging is a memory management scheme that <b>eliminates the need for contiguous physical memory allocation</b>. Physical memory is divided into fixed-size <b>frames</b>; logical memory into same-sized <b>pages</b>.<br><br><b>Address Translation:</b> Logical address = (page number p, offset d). CPU uses p to index the page table → gets frame number f. Physical address = (f × frame_size) + d.<br><br><b>Advantages of Paging:</b><div class="pt">Eliminates external fragmentation completely.</div><div class="pt">Non-contiguous allocation — any free frame can be used.</div><div class="pt">Enables shared code between processes (shared pages).</div><div class="pt">Enables virtual memory — logical space can be larger than physical RAM.</div><div class="note">Paging only suffers from internal fragmentation (last page may be partially filled).</div></div></div></div>
+
+<div class="q-card" data-unit="u4" data-mark="m5"><div class="q-head" onclick="toggle(this)"><div class="q-text">Explain Page Replacement Algorithms: FIFO, Optimal, and LRU.</div><div class="tags"><span class="mark-tag m5">5 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">When a page fault occurs with no free frames, a victim page must be replaced:<div class="pt"><b>FIFO (First-In First-Out):</b> Replace the oldest page (first loaded). Implemented using a queue. Simple but suffers from Belady's Anomaly.</div><div class="pt"><b>Optimal (OPT):</b> Replace the page not used for the longest future time. Gives minimum possible page faults. Cannot be implemented — requires future knowledge. Used as a benchmark.</div><div class="pt"><b>LRU (Least Recently Used):</b> Replace the page not used for the longest past time. Based on locality of reference. Does NOT suffer Belady's Anomaly. Implemented via counter or stack. Good approximation of Optimal.</div><div class="note">Reference string 7,0,1,2,0,3,0,4,2,3,0,3,2,1,2,0,1,7,0,1 (3 frames): FIFO = 15 faults, LRU = 12 faults.</div></div></div></div>
+
+<div class="q-card" data-unit="u4" data-mark="m5"><div class="q-head" onclick="toggle(this)"><div class="q-text">What is meant by Segmentation?</div><div class="tags"><span class="mark-tag m5">5 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">Segmentation is a memory management scheme that matches the <b>user's view of memory</b>. A program is viewed as logical segments: main program, functions, stack, global variables, arrays.<div class="pt"><b>Logical Address:</b> Two-part tuple &lt;segment-number s, offset d&gt;.</div><div class="pt"><b>Segment Table:</b> Each entry has Base (starting physical address) and Limit (length). CPU checks d &lt; Limit; Physical Address = Base + d. If d ≥ Limit → trap (segmentation fault).</div><div class="tbl"><table><tr><th>Paging</th><th>Segmentation</th></tr><tr><td>Fixed-size pages (physical view)</td><td>Variable-size segments (user/logical view)</td></tr><tr><td>Internal fragmentation only</td><td>External fragmentation possible</td></tr></table></div></div></div></div>
+
+<div class="q-card" data-unit="u4" data-mark="m5"><div class="q-head" onclick="toggle(this)"><div class="q-text">Explain the Memory Allocation Strategies (First-Fit, Best-Fit, Worst-Fit).</div><div class="tags"><span class="mark-tag m5">5 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">These strategies allocate memory from a list of free holes to a process of size n:<div class="pt"><b>First-Fit:</b> Allocates the first hole large enough. Fast (no full scan). May leave small unusable holes near the start.</div><div class="pt"><b>Best-Fit:</b> Allocates the smallest hole that fits. Must scan entire list. Leaves smallest leftover hole. Creates many tiny holes.</div><div class="pt"><b>Worst-Fit:</b> Allocates the largest hole. Must scan entire list. Leaves largest leftover hole. Generally the worst performer.</div><br><b>External Fragmentation:</b> Enough total free memory exists but it is not contiguous. Solution: <b>Compaction</b> — shuffle memory to consolidate free holes into one large block.</div></div></div>
+
+<div class="q-card" data-unit="u4" data-mark="m5"><div class="q-head" onclick="toggle(this)"><div class="q-text">What is meant by Demand Paging? Explain the page fault handling steps.</div><div class="tags"><span class="mark-tag m5">5 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">Demand paging is a virtual memory technique where pages are loaded into memory <b>only when accessed</b>. Initially all page-table entries are marked invalid.<br><br><b>Page Fault Handling (6 steps):</b><div class="pt">1. Process accesses invalid page → CPU generates a trap.</div><div class="pt">2. OS checks internal table: valid memory reference or illegal address?</div><div class="pt">3. If invalid reference → abort. If valid but not in memory → page it in.</div><div class="pt">4. OS finds a free frame in physical memory.</div><div class="pt">5. OS schedules disk I/O to read the page into the frame.</div><div class="pt">6. OS updates page table (set valid bit = v). Restart the interrupted instruction.</div></div></div></div>
+
+<div class="section-label">Module 4 — 10 Mark Questions</div>
+
+<div class="q-card" data-unit="u4" data-mark="m10"><div class="q-head" onclick="toggle(this)"><div class="q-text">Explain the concept of Virtual Memory and Demand Paging in detail.</div><div class="tags"><span class="mark-tag m10">10 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans"><b>Virtual Memory:</b> Allows a process to execute even if it is not completely in physical memory. Separates logical from physical address space. Logical space can be far larger than physical memory.<br><br><b>Benefits:</b><div class="pt">More programs run concurrently.</div><div class="pt">Less I/O to load programs; faster process startup.</div><div class="pt">Programs not limited by physical RAM size.</div><br><b>Demand Paging:</b> Pages loaded only when accessed. Initially all page-table entries marked invalid.<br><br><b>Page Fault Handling:</b> Trap → Validate reference → Find free frame → Read page from disk → Update page table (valid bit = v) → Restart instruction.<br><br><b>Thrashing &amp; Working Set:</b> If a process doesn't have enough frames for its working set (active pages), it thrashes. The OS monitors the working set (pages used in the last Δ references) and allocates enough frames to cover it. If total working sets exceed total frames, the OS suspends a process.<div class="note">The Working Set Model is the primary solution to thrashing.</div></div></div></div>
+
+<div class="q-card" data-unit="u4" data-mark="m10"><div class="q-head" onclick="toggle(this)"><div class="q-text">Explain the architecture of Mobile OS (Android) in detail.</div><div class="tags"><span class="mark-tag m10">10 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans"><b>Android</b> is an open-source mobile OS based on the Linux kernel, developed by Google/OHA.<br><br><b>Android Architecture (5 layers):</b><div class="pt"><b>1. Linux Kernel (Bottom):</b> Provides core services — drivers (camera, Bluetooth, WiFi, display), memory management, process management, security, and power management.</div><div class="pt"><b>2. Hardware Abstraction Layer (HAL):</b> Standard interface between hardware-specific drivers and higher-level Java API. Modules for audio, camera, Bluetooth, sensors.</div><div class="pt"><b>3. Android Runtime (ART) &amp; Native Libraries:</b> ART runs .dex bytecode; uses AOT compilation. Native libraries: SQLite (database), OpenGL (graphics), WebKit (browser engine), SSL (security).</div><div class="pt"><b>4. Java API Framework:</b> Building blocks for Android apps. Includes Activity Manager, View System, Package Manager, Content Providers, Notification Manager, Resource Manager.</div><div class="pt"><b>5. System Apps (Top):</b> Built-in apps — Phone, Contacts, Browser, Camera. User-installed apps run here.</div><b>Features:</b> Touch-based UI, multitasking, Google Play Store, open-source, Java/Kotlin development, built-in security (sandbox, permissions).<div class="note">ART replaced DVM (Dalvik) in Android 5.0 (Lollipop) for better performance using AOT compilation.</div></div></div></div>
+</div><!-- /u4 -->
+
+<!-- ══ MODULE 5 ══ -->
+<div class="unit-section" id="u5">
+<div class="section-label">Module 5 — Storage Management · 2 Mark Questions</div>
+
+<div class="q-card" data-unit="u5" data-mark="m2"><div class="q-head" onclick="toggle(this)"><div class="q-text">Define File.</div><div class="tags"><span class="mark-tag m2">2 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">A file is a <b>named collection of related information recorded on secondary storage</b>. It is the smallest allotment of logical secondary storage from the user's perspective. File attributes: name, identifier, type, location, size, protection, timestamps.</div></div></div>
+
+<div class="q-card" data-unit="u5" data-mark="m2"><div class="q-head" onclick="toggle(this)"><div class="q-text">What is a Directory?</div><div class="tags"><span class="mark-tag m2">2 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">A directory is a structure that <b>organises and manages files</b>. It acts as a symbol table translating file names into their FCBs or disk locations. Operations: search, create, delete, rename, list, traverse.</div></div></div>
+
+<div class="q-card" data-unit="u5" data-mark="m2"><div class="q-head" onclick="toggle(this)"><div class="q-text">Define Seek Time.</div><div class="tags"><span class="mark-tag m2">2 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">Seek time is the time taken for the <b>disk arm to move the read/write head to the correct cylinder</b> containing the desired sector. It is the largest component of disk access time.</div></div></div>
+
+<div class="q-card" data-unit="u5" data-mark="m2"><div class="q-head" onclick="toggle(this)"><div class="q-text">What is Rotational Latency?</div><div class="tags"><span class="mark-tag m2">2 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">Rotational latency is the time required for the <b>desired sector to rotate under the read/write head</b> after the arm has been positioned on the correct cylinder. On average, it is half the time of one full rotation.</div></div></div>
+
+<div class="q-card" data-unit="u5" data-mark="m2"><div class="q-head" onclick="toggle(this)"><div class="q-text">State the difference between Absolute Path and Relative Path.</div><div class="tags"><span class="mark-tag m2">2 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans"><div class="tbl"><table><tr><th>Absolute Path</th><th>Relative Path</th></tr><tr><td>Starts from the root directory; always the same</td><td>Starts from current working directory; context-dependent</td></tr><tr><td>Example: /home/user/docs/file.txt</td><td>Example: ../docs/file.txt</td></tr></table></div></div></div></div>
+
+<div class="q-card" data-unit="u5" data-mark="m2"><div class="q-head" onclick="toggle(this)"><div class="q-text">What is a Bit Vector in free space management?</div><div class="tags"><span class="mark-tag m2">2 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">A bit vector (bitmap) represents each disk block with <b>1 bit</b>. Bit = 1 means block is free; bit = 0 means it is allocated. Simple, efficient with hardware bit-manipulation support, but requires extra memory to keep in RAM.</div></div></div>
+
+<div class="q-card" data-unit="u5" data-mark="m2"><div class="q-head" onclick="toggle(this)"><div class="q-text">Explain Sector Sparing.</div><div class="tags"><span class="mark-tag m2">2 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">Sector sparing (forwarding) is a bad-block technique where the <b>disk controller replaces a bad sector with a spare sector</b> reserved for this purpose. The bad sector is invisible to the OS. The alternative is sector slipping — shifting sectors to bypass the bad spot.</div></div></div>
+
+<div class="q-card" data-unit="u5" data-mark="m2"><div class="q-head" onclick="toggle(this)"><div class="q-text">What is meant by Free Space Management?</div><div class="tags"><span class="mark-tag m2">2 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">Free space management <b>tracks which disk blocks are free</b> so new files can be allocated.<div class="pt"><b>Bit Vector:</b> 1 bit per block; simple and fast with hardware support.</div><div class="pt"><b>Linked List:</b> Link all free blocks; uses free blocks themselves.</div><div class="pt"><b>Grouping:</b> Store addresses of free blocks in the first free block.</div><div class="pt"><b>Counting:</b> First free block + count of contiguous free blocks.</div></div></div></div>
+
+<div class="q-card" data-unit="u5" data-mark="m2"><div class="q-head" onclick="toggle(this)"><div class="q-text">What are the file permissions in Linux OS?</div><div class="tags"><span class="mark-tag m2">2 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">Linux file permissions use <b>rwx (read, write, execute) bits</b> for three classes:<div class="pt"><b>Owner:</b> The user who created the file.</div><div class="pt"><b>Group:</b> A set of users who share the file.</div><div class="pt"><b>Others:</b> All other users in the system.</div>Example: <b>rwxr-xr--</b> = Owner full, Group read+execute, Others read only. Set using <b>chmod</b> command.</div></div></div>
+
+<div class="q-card" data-unit="u5" data-mark="m2"><div class="q-head" onclick="toggle(this)"><div class="q-text">What is the purpose of the open() system call?</div><div class="tags"><span class="mark-tag m2">2 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">The open() system call <b>prepares a file for reading or writing</b>. It locates the file on disk, copies its attributes into an in-memory open-file table, and returns a file descriptor for subsequent operations. Avoids repeated directory searches.</div></div></div>
+
+<div class="section-label">Module 5 — 5 Mark Questions</div>
+
+<div class="q-card" data-unit="u5" data-mark="m5"><div class="q-head" onclick="toggle(this)"><div class="q-text">Explain the different File Access Methods.</div><div class="tags"><span class="mark-tag m5">5 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans"><div class="pt"><b>Sequential Access:</b> Reads records one after another in order. Most common. Operations: read_next(), write_next(), reset(). Used by editors, compilers. Modelled on a tape drive.</div><div class="pt"><b>Direct Access (Relative):</b> Fixed-length logical records; any record read/written directly using its block number n: read(n), write(n). Used in databases for immediate access.</div><div class="pt"><b>Indexed Sequential Access:</b> Built on top of direct access. An index file stores pointers to blocks. To find a record: search index → use pointer for direct access. Efficient for large files.</div></div></div></div>
+
+<div class="q-card" data-unit="u5" data-mark="m5"><div class="q-head" onclick="toggle(this)"><div class="q-text">Discuss Directory Structures in detail.</div><div class="tags"><span class="mark-tag m5">5 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans"><div class="pt"><b>Single-Level:</b> All files in one directory. Simple but naming collisions and no grouping possible.</div><div class="pt"><b>Two-Level:</b> Each user has a User File Directory (UFD). Master File Directory (MFD) maps users to UFDs. Solves naming conflicts but limits sharing.</div><div class="pt"><b>Tree-Structured:</b> Most common (Windows, Linux). Root directory with subdirectories. Files identified by unique absolute paths. Supports grouping of related files.</div><div class="pt"><b>Acyclic-Graph:</b> Allows sharing of files/directories using links. Problem: dangling pointers when file is deleted. Solution: reference counting.</div><div class="pt"><b>General Graph:</b> Allows cycles. Risk of infinite loops during traversal. Requires garbage collection.</div></div></div></div>
+
+<div class="q-card" data-unit="u5" data-mark="m5"><div class="q-head" onclick="toggle(this)"><div class="q-text">Explain Disk Scheduling Algorithms.</div><div class="tags"><span class="mark-tag m5">5 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">Goal: minimise seek time. Example: Head at 53; Queue: 98, 183, 37, 122, 14, 124, 65, 67.<div class="pt"><b>FCFS:</b> Serves requests in arrival order. Fair but high head movement (640 cylinders). Inefficient.</div><div class="pt"><b>SSTF:</b> Serves nearest request first. Better performance (236 cylinders). Risk of starvation for far requests.</div><div class="pt"><b>SCAN (Elevator):</b> Head moves in one direction servicing all requests, reverses at end. No starvation (236 cylinders).</div><div class="pt"><b>C-SCAN (Circular SCAN):</b> Services in one direction only; returns to start without servicing. More uniform wait times.</div><div class="pt"><b>LOOK / C-LOOK:</b> Only travels as far as the last request then reverses. Most practical and efficient choice.</div></div></div></div>
+
+<div class="q-card" data-unit="u5" data-mark="m5"><div class="q-head" onclick="toggle(this)"><div class="q-text">Explain Allocation Methods for disk files.</div><div class="tags"><span class="mark-tag m5">5 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans"><div class="pt"><b>Contiguous Allocation:</b> File occupies consecutive blocks. Defined by start address and length. Pros: Best performance; supports direct access. Cons: External fragmentation; file cannot grow easily.</div><div class="pt"><b>Linked Allocation:</b> File is a linked list of blocks scattered anywhere. Pros: No external fragmentation; easy growth. Cons: Slow direct access (O(n) traversal); pointer overhead; reliability risk.</div><div class="pt"><b>Indexed Allocation:</b> An index block stores all block addresses for the file. Supports direct access (O(1)); no external fragmentation. Cons: Index block overhead. For large files: multilevel indexing (UNIX inodes).</div></div></div></div>
+
+<div class="q-card" data-unit="u5" data-mark="m5"><div class="q-head" onclick="toggle(this)"><div class="q-text">Explain the structure of a File System.</div><div class="tags"><span class="mark-tag m5">5 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">File systems are organised in layers for modularity:<div class="pt"><b>Application Programs:</b> Use logical file names and high-level operations.</div><div class="pt"><b>Logical File System:</b> Manages metadata using File Control Blocks (FCBs / inodes). Maps logical names to block numbers.</div><div class="pt"><b>File-Organisation Module:</b> Translates logical block addresses to physical disk addresses based on allocation method.</div><div class="pt"><b>Basic File System:</b> Issues generic read/write commands to device drivers for specific physical blocks.</div><div class="pt"><b>I/O Control:</b> Device drivers and interrupt handlers communicate directly with hardware.</div><div class="pt"><b>Devices:</b> Physical disk hardware (platters, tracks, sectors).</div></div></div></div>
+
+<div class="section-label">Module 5 — 10 Mark Questions</div>
+
+<div class="q-card" data-unit="u5" data-mark="m10"><div class="q-head" onclick="toggle(this)"><div class="q-text">Explain Disk Scheduling Algorithms in detail with calculations.</div><div class="tags"><span class="mark-tag m10">10 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans">Disk access time = Seek Time + Rotational Latency + Transfer Time. Scheduling minimises seek time.<br><br><b>Given:</b> Head at 53. Queue: 98, 183, 37, 122, 14, 124, 65, 67.<div class="pt"><b>FCFS:</b> 53→98→183→37→122→14→124→65→67. Total = <b>640 cylinders</b>. Fair but very inefficient.</div><div class="pt"><b>SSTF:</b> 53→65→67→37→14→98→122→124→183. Total = 12+2+30+23+84+24+2+59 = <b>236 cylinders</b>. Risk of starvation.</div><div class="pt"><b>SCAN (toward 0):</b> 53→37→14→0→65→67→98→122→124→183. Total = 53+183 = <b>236 cylinders</b>. No starvation.</div><div class="pt"><b>C-SCAN:</b> Services only in one direction; returns to start without servicing. Provides more uniform wait times.</div><div class="pt"><b>LOOK / C-LOOK:</b> Reverses at last request instead of disk end. More efficient than SCAN/C-SCAN.</div><div class="tbl"><table><tr><th>Algorithm</th><th>Total Movement</th><th>Key Feature</th></tr><tr><td>FCFS</td><td>640 cylinders</td><td>Fair, arrival order</td></tr><tr><td>SSTF</td><td>236 cylinders</td><td>Nearest first; starvation risk</td></tr><tr><td>SCAN</td><td>236 cylinders</td><td>Elevator; no starvation</td></tr><tr><td>C-SCAN</td><td>Uniform wait</td><td>Circular; uniform wait times</td></tr><tr><td>C-LOOK</td><td>Best practical</td><td>Most efficient choice</td></tr></table></div><div class="note">Recommendation: C-LOOK for best performance. C-SCAN for uniform wait times.</div></div></div></div>
+
+<div class="q-card" data-unit="u5" data-mark="m10"><div class="q-head" onclick="toggle(this)"><div class="q-text">Explain Contiguous and Non-Contiguous Memory Allocation in detail.</div><div class="tags"><span class="mark-tag m10">10 marks</span></div><span class="chev">▼</span></div><div class="q-body"><div class="ans"><b>Contiguous Allocation:</b> File occupies consecutive disk blocks, defined by starting block and length.<div class="pt">Advantages: Simple; excellent read performance (minimal head movement); supports sequential and direct access.</div><div class="pt">Disadvantages: External fragmentation (holes between files); compaction is expensive; file size must be declared at creation; cannot grow if adjacent blocks are occupied.</div><br><b>Non-Contiguous Allocation:</b><br><br><div class="pt"><b>Linked Allocation:</b> Blocks scattered anywhere, linked by pointers. No external fragmentation; dynamic growth. But sequential only (O(n) for block n); pointer overhead; unreliable if pointer is lost. FAT (File Allocation Table) improves this by storing all pointers in a table at disk start.</div><div class="pt"><b>Indexed Allocation:</b> Dedicated index block holds all block addresses. Direct access in O(1); no external fragmentation. Index block wastes space. For very large files: multilevel indexing — UNIX inodes use direct pointers + single-indirect + double-indirect + triple-indirect pointers.</div><div class="note">UNIX inodes use a hybrid: direct pointers for small files + indirect pointers for large files — best of both approaches.</div></div></div></div>
+</div><!-- /u5 -->
+
+</div><!-- /main -->
+
+<button class="scroll-top" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+let currentUnit = 'all';
+function switchUnit(unit, btn) {
+  currentUnit = unit;
+  document.querySelectorAll('.unit-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  if (unit === 'all') {
+    document.querySelectorAll('.unit-section').forEach(s => s.classList.add('active'));
+  } else {
+    document.querySelectorAll('.unit-section').forEach(s => {
+      s.classList.toggle('active', s.id === unit);
+    });
+  }
+  applyFilters();
+}
+
+let currentMark = 'all';
+function filterMark(mark, btn) {
+  currentMark = mark;
+  document.querySelectorAll('.mf-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  applyFilters();
+}
+
+function doSearch(val) { applyFilters(val.toLowerCase().trim()); }
+
+function applyFilters(searchTerm) {
+  const term = searchTerm !== undefined ? searchTerm : document.getElementById('searchBox').value.toLowerCase().trim();
+  document.querySelectorAll('.q-card').forEach(card => {
+    const unitOk = currentUnit === 'all' || card.dataset.unit === currentUnit;
+    const markOk = currentMark === 'all' || card.dataset.mark === currentMark;
+    const searchOk = !term || card.textContent.toLowerCase().includes(term);
+    card.classList.toggle('hidden', !(unitOk && markOk && searchOk));
+  });
+}
+
+function toggle(head) {
+  const card = head.closest('.q-card');
+  const wasOpen = card.classList.contains('open');
+  document.querySelectorAll('.q-card.open').forEach(c => c.classList.remove('open'));
+  if (!wasOpen) {
+    card.classList.add('open');
+    setTimeout(() => card.scrollIntoView({behavior:'smooth', block:'nearest'}), 100);
+  }
+}
+
+window.addEventListener('scroll', () => {
+  document.getElementById('scrollTopBtn').classList.toggle('show', window.scrollY > 400);
+});
+
+document.querySelectorAll('.unit-section').forEach(s => s.classList.add('active'));
+</script>
+</body>
+</html>
